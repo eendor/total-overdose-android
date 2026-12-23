@@ -5,9 +5,6 @@ x86 code of `TOD.exe` is translated to C ahead of time and compiled for ARM64. A
 project provides the parts of Windows the game uses: Win32, Direct3D 9 on OpenGL ES 3, DirectSound on
 OpenSL ES, and DirectInput fed by touch controls.
 
-**Private repository.** The source here contains no game data, but the APK in Releases has the full game
-inside. It is for the owner's own use: do not make this repository public or pass the APK on.
-
 ## Play
 
 Needs a 64-bit ARM phone with Android 7.0 or later and OpenGL ES 3, and about 2 GB of free space.
