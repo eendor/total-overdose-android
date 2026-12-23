@@ -1,0 +1,4 @@
+scene video 15000
+sleep 1500
+state
+quit

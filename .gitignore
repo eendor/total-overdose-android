@@ -1,0 +1,32 @@
+# Build output, including the C generated from the game's own code.
+build/
+dist/
+.gradle/
+.cxx/
+.externalNativeBuild/
+local.properties
+__pycache__/
+*.py[cod]
+*.o
+*.a
+*.so
+*.apk
+*.aab
+*.xapk
+# Never publish game data, reverse-engineering databases, logs or keys.
+*.obb
+*.naz
+*.exe
+*.dll
+*.dpc
+*.bik
+*.i64
+*.idb
+*.id[012]
+*.nam
+*.til
+*.asm
+*.lst
+*.log
+*.jks
+*.keystore

@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application' version '8.9.1'
+}
+
+// The guest images are compiled ahead of time by recomp/build_recomp.ps1.
+// Gradle builds the JNI bridge and runtime and links that archive.
+def recompLib = file(providers.gradleProperty('recompLib').getOrElse('../build/recomp/librecomp.a'))
+
+// The game's icon, taken from the builder's own TOD.exe by tools/extract_icon.py.
+def artwork = file('../build/recomp/artwork/res')
+// -PneutralIcon leaves it out: APKs that are published carry no game artwork.
+def hasIcon = !project.hasProperty('neutralIcon') && new File(artwork, 'drawable-xxxhdpi/tod_launcher_art.png').isFile()
+
+android {
+    namespace 'org.totaloverdose.recomp'
+    compileSdk 35
+    ndkVersion '28.2.13676358'
+
+    defaultConfig {
+        applicationId 'org.totaloverdose.recomp'
+        minSdk 24
+        targetSdk 35
+        versionCode 2
+        versionName '0.2.0'
+        ndk { abiFilters 'arm64-v8a' }
+        externalNativeBuild {
+            cmake {
+                arguments '-DANDROID_STL=none', "-DRECOMP_LIB=${recompLib.absolutePath}"
+                targets 'recompjni'
+            }
+        }
+    }
+
+    externalNativeBuild { cmake { path file('CMakeLists.txt') } }
+
+    sourceSets.main.res.srcDir(hasIcon ? artwork : file('src/fallback/res'))
+
+    // Signed with the same local key as debug builds, so either installs over the
+    // other and keeps the saves. Not a store release key.
+    buildTypes {
+        debug { debuggable true }
+        release { signingConfig signingConfigs.debug }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
